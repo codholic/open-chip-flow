@@ -136,9 +136,9 @@ You should see: `sky130A`
 
 You should see: the Xschem window opens. Close it.
 
-    magic &
+    klayout &
 
-You should see: Magic opens two windows (a black layout window and a `tkcon` text console). Close both.
+You should see: the KLayout window opens. Close it.
 
     librelane --version
 

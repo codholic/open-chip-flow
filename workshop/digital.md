@@ -132,7 +132,7 @@ What it does: runs about 75 steps in one go, from Verilog to a finished, checked
 | Placement | puts every cell on a row |
 | Clock tree | buffers the clock so it reaches all flip-flops at the same time |
 | Routing | draws the metal wires between the cells |
-| Signoff | DRC (Magic + KLayout), LVS (netgen), timing (OpenSTA), writes the GDS |
+| Signoff | DRC, LVS, timing (OpenSTA), writes the GDS |
 
 You should see: many lines scroll by (yellow **WARNING**s are normal here), and at the end **`Flow complete.`**
 It took 57 s on my MacBook; expect 1–5 minutes on a laptop.
@@ -147,20 +147,19 @@ On Windows, Docker gets half your RAM by default; an 8 GB laptop is the minimum.
 
 **Is it clean?**
 
-    grep -E "^(magic__drc_error__count|klayout__drc_error__count|design__lvs_error__count|timing__setup_vio__count|timing__hold_vio__count|design__instance__count__stdcell)," runs/*/final/metrics.csv
+    grep -E "^(klayout__drc_error__count|design__lvs_error__count|timing__setup_vio__count|timing__hold_vio__count|design__instance__count__stdcell)," runs/*/final/metrics.csv
 
 You should see:
 
     timing__hold_vio__count,0
     timing__setup_vio__count,0
     design__instance__count__stdcell,142
-    magic__drc_error__count,0
     klayout__drc_error__count,0
     design__lvs_error__count,0
 
 | Number | Meaning |
 |---|---|
-| DRC errors = 0 | the layout follows all factory rules (checked by two tools) |
+| DRC errors = 0 | the layout follows all factory rules |
 | LVS errors = 0 | the layout is the same circuit as the synthesized netlist |
 | setup / hold violations = 0 | every path is fast enough for 100 MHz, and none is too fast |
 | 142 cells | the logic: 8 flip-flops, the adder and buffers. (Fill and tap cells come on top of this.) |

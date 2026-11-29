@@ -9,7 +9,7 @@ has_children: true
 In one day you take **two small chips** from idea to a finished layout, with free tools and the free
 **SkyWater sky130** process (PDK):
 
-- **Part A, analog:** a CMOS inverter, drawn transistor by transistor (Xschem, ngspice, Magic, netgen).
+- **Part A, analog:** a CMOS inverter, drawn transistor by transistor (Xschem, ngspice, KLayout).
 - **Part B, digital:** an 8-bit counter, written in Verilog and turned into a layout automatically (Icarus Verilog, LibreLane, KLayout).
 
 Works on **Windows, macOS and Linux**: all tools run inside one Docker container and you use them in your web browser.
@@ -26,7 +26,6 @@ On the workshop Wi-Fi with 40 laptops it will not finish in time.
 | 0 | [Before the workshop: setup](before.html) | at home, 1–2 hours (mostly waiting for the download) |
 | A | [Part A: analog inverter](analog.html) | morning + after lunch |
 | B | [Part B: digital counter](digital.html) | afternoon |
-| | [For the organizer](organizer.html) | if you want to run this workshop yourself |
 
 ## Schedule
 
@@ -38,11 +37,11 @@ On the workshop Wi-Fi with 40 laptops it will not finish in time.
 | 09:45 – 10:30 | **A1** Schematic of the inverter | Xschem |
 | 10:30 – 10:45 | *Tea break* | |
 | 10:45 – 11:30 | **A2** Simulation: does it invert? how fast? | Xschem + ngspice |
-| 11:30 – 12:30 | **A3** Layout: draw the transistors and wires | Magic |
-| 12:30 – 13:00 | **A4** DRC: does the layout follow the factory rules? | Magic |
+| 11:30 – 12:30 | **A3** Layout: draw the transistors and wires | KLayout |
+| 12:30 – 13:00 | **A4** DRC: does the layout follow the factory rules? | KLayout |
 | 13:00 – 14:00 | *Lunch and prayer break* | |
-| 14:00 – 14:30 | **A5** LVS: is the layout the same circuit as the schematic? | Magic + netgen |
-| 14:30 – 15:00 | **A6** Post-layout simulation: how much slower is the real layout? (demo) | Magic + ngspice |
+| 14:00 – 14:30 | **A5** LVS: is the layout the same circuit as the schematic? | KLayout |
+| 14:30 – 15:00 | **A6** Post-layout simulation: how much slower is the real layout? (demo) | KLayout + ngspice |
 | 15:00 – 15:15 | *Tea break* | |
 | 15:15 – 16:30 | **B** Verilog → simulation → automatic layout → view the chip | Icarus, LibreLane, KLayout |
 | 16:30 – 17:00 | What next: Tiny Tapeout, where to keep learning, questions | |
@@ -73,7 +72,7 @@ should do, and the tools pick the gates, place them and draw the wires for you.
 - **8 GB RAM** at least (16 GB is better) and **25 GB free disk**.
 - Admin rights on the laptop (to install Docker).
 - The [setup](before.html) done and checked **before** the day.
-- A mouse helps a lot for Xschem and Magic.
+- A mouse helps a lot for Xschem and KLayout.
 - Charger. Power sockets are limited.
 
 ## Tools used
@@ -84,8 +83,6 @@ should do, and the tools pick the gates, place them and draw the wires for you.
 | [sky130](https://github.com/google/skywater-pdk) | Open PDK of SkyWater's 130 nm process: device models, layout rules, standard cells |
 | Xschem | Draw schematics |
 | ngspice | Simulate circuits (SPICE) |
-| Magic | Draw layouts, DRC, extraction |
-| netgen | LVS (layout vs schematic) |
 | Icarus Verilog + GTKWave | Simulate Verilog, view waveforms |
 | [LibreLane](https://github.com/librelane/librelane) | Automatic Verilog → layout flow (successor of OpenLane 2) |
-| KLayout | View the final layout (GDS) |
+| KLayout | Draw and check layouts (DRC, LVS), view the final layout (GDS) |
