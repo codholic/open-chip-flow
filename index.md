@@ -8,6 +8,11 @@ nav_order: 1
 My notes for designing a chip with **free, open-source tools**, written step by step as I do it.
 No Claude, no ChatGPT needed to follow along: just copy each command.
 
+{: .why }
+**Here for the workshop?** Start at [One-day workshop](workshop/): the schedule, the
+[setup to do at home](workshop/before.html), and the [analog](workshop/analog.html) and
+[digital](workshop/digital.html) parts. Works on Windows, macOS and Linux.
+
 ## The flow
 
 | # | Step | Tool |
@@ -19,6 +24,8 @@ No Claude, no ChatGPT needed to follow along: just copy each command.
 | 4 | [DRC](inverter/drc.html) | Magic |
 | 5 | [LVS](inverter/lvs.html) | netgen |
 | 6 | [Post-layout simulation](inverter/pex.html) | Magic + ngspice |
+
+Digital (Verilog → layout with LibreLane): [8-bit counter](workshop/digital.html).
 
 Then: a SAR ADC with the same flow.
 
