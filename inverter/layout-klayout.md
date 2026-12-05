@@ -75,7 +75,7 @@ Press `*` (or **Display → Full Hierarchy**), then `F2` to zoom to fit.
 
 You should see: each transistor drawn in full: green diffusion with contacts on source and drain, red poly gate with its contact on top, the PMOS inside an n-well, and a **guard ring** (tap, light yellow) around each one: the body connection.
 
-<!-- figure pending: ![Full hierarchy: PMOS (W=2, left) and NMOS (W=1, right), each with its guard ring]({{ '/assets/img/inverter/3b-4-full-hierarchy.png' | relative_url }}) -->
+![Full hierarchy: PMOS (W=2, left) and NMOS (W=1, right), each with its guard ring]({{ '/assets/img/inverter/3b-4-full-hierarchy.png' | relative_url }})
 
 To change a transistor later: double-click it; its PCell parameters (W, L, nf, guard ring, gate contact position) open for editing.
 Hover over a shape and read the status bar at the bottom to learn which layer it is.
