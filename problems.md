@@ -26,3 +26,5 @@ Errors I hit and how I fixed them.
 | Cannot copy text into the tools desktop | Mac clipboard is not shared automatically | noVNC tab on the left edge → **Clipboard**; or put commands in a `.tcl` file and `source` it |
 | netgen: `wrong # args: should be "lvs name1 name2 …"` | No space between the two quoted netlist arguments | `"inverter.spice inverter" "../lvs/inverter.spice inverter"` ([LVS](inverter/lvs.html)) |
 | netgen: `Setup file setup.tcl does not exist` | sky130 setup file argument missing | Add `$PDK_ROOT/$PDK/libs.tech/netgen/sky130A_setup.tcl lvs.out`, or run `./run_lvs.sh` |
+| KLayout Import Netlist: `Error: Unknown subckt "inverter"` / `Unknown subckt nf=1` | Transistor lines have no `m=`, so the importer does not see them as transistors | Add ` m=1` to each transistor line ([Step 3b.1](inverter/layout-klayout.html#step-3b1-make-a-netlist-klayout-can-import)) |
+| KLayout Import Netlist: `'NoneType' object has no attribute 'insert'` | No layout / top cell open | **File → New Layout** (sky130A, top cell `inverter`) first |
