@@ -12,8 +12,9 @@ Section numbers and page numbers refer to that book.
 
 ## Big picture
 
-Why do we still need analog circuits when nearly everything around us is "digital"? Why build them as
-integrated circuits, and why in CMOS? This short chapter answers those questions and sets up how the
+The signals around us (sound, light, radio waves, brain signals) are all analog. Even "digital" data turns
+analog once it travels over a real wire. So analog circuits are always needed, at least wherever a system
+meets the real world. Why build them as integrated circuits, and why in CMOS? This short chapter answers those questions and sets up how the
 rest of the book works.
 
 ## My understanding: why analog? (§1.1.1–1.1.2)
