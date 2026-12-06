@@ -36,6 +36,36 @@ So what do we do? Laptop 2 must first **sense** the signal and undo the distorti
 the high frequencies, we amplify those frequencies. A circuit with a response of roughly 1/|H(f)| does
 this, where H(f) is the cable's response. This analog circuit is called an **equalizer** [1, §1.1.2, pp. 2–3].
 
+Here **H(f)** is the cable's **transfer function**: at each frequency f, it tells how much of the signal gets
+through. For a cable, |H(f)| is close to 1 at low frequencies and falls at high frequencies, so the cable
+acts as a low-pass filter. The equalizer is designed with roughly the inverse response, **1/|H(f)|**: little
+gain at low frequencies and more and more gain at high frequencies. In cascade, the two responses multiply:
+
+$$|H(f)| \cdot \frac{1}{|H(f)|} \approx 1,$$
+
+so the cable plus equalizer together look roughly flat, and the bits come out sharp again. A real equalizer
+can only boost so much, so the flat region ends at some frequency.
+
+<figure>
+<svg id="eq-freq" style="width:100%;max-width:640px" role="img" aria-label="Cable response falls with frequency, equalizer response rises, their product is flat"></svg>
+<figcaption><small>Cable |H(f)| (red), equalizer 1/|H(f)| (green) and their product (dashed blue), in dB versus
+frequency; f<sub>c</sub> is the cable's corner frequency. My own drawing with illustrative values; concept after
+[1, Fig. 1.3, p. 3].</small></figcaption>
+</figure>
+
+**Animated: a USB bit stream.** Random bits scroll from right to left. Top row: what Laptop 1 sends.
+Middle row: what reaches Laptop 2 through the cable. The slow edges make each bit spill into the next ones
+(intersymbol interference), so a digital gate could misread them. Bottom row: after the equalizer, the
+edges are sharp again.
+
+<figure>
+<svg id="eq-anim" style="width:100%;max-width:640px" role="img" aria-label="Animated bit stream before the cable, after the cable and after the equalizer"></svg>
+<figcaption><button id="eq-anim-btn" type="button" class="btn btn-outline">Pause</button>
+<small>&nbsp;Simulated: the cable is modeled as a first-order low-pass filter and the equalizer as its
+(approximate) inverse. My own illustration; concept after [1, Fig. 1.3, p. 3].</small></figcaption>
+</figure>
+<script src="{{ '/assets/js/usb-eq.js' | relative_url }}"></script>
+
 **Could we equalize digitally instead?** That is, could we digitize the distorted signal, correct the
 cable's bandwidth limit in the digital domain, and then do the usual digital processing? Yes, by using an
 ADC. That only pays off if the ADC costs less power and complexity than the analog equalizer. At very high
