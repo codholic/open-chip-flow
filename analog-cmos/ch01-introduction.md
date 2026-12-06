@@ -49,7 +49,7 @@ can only boost so much, so the flat region ends at some frequency.
 <figure>
 <svg id="eq-freq" style="width:100%;max-width:640px" role="img" aria-label="Cable response falls with frequency, equalizer response rises, their product is flat"></svg>
 <figcaption><small>Cable |H(f)| (red), equalizer 1/|H(f)| (green) and their product (dashed blue), in dB versus
-frequency; f<sub>c</sub> is the cable's corner frequency. My own drawing with illustrative values; concept after
+frequency; f<sub>c</sub> is the cable's corner frequency. Claude-generated figure with illustrative values; concept after
 [1, Fig. 1.3, p. 3].</small></figcaption>
 </figure>
 
@@ -62,7 +62,7 @@ edges are sharp again.
 <svg id="eq-anim" style="width:100%;max-width:640px" role="img" aria-label="Animated bit stream before the cable, after the cable and after the equalizer"></svg>
 <figcaption><button id="eq-anim-btn" type="button" class="btn btn-outline">Pause</button>
 <small>&nbsp;Simulated: the cable is modeled as a first-order low-pass filter and the equalizer as its
-(approximate) inverse. My own illustration; concept after [1, Fig. 1.3, p. 3].</small></figcaption>
+(approximate) inverse. Claude-generated animation; concept after [1, Fig. 1.3, p. 3].</small></figcaption>
 </figure>
 <script src="{{ '/assets/js/usb-eq.js' | relative_url }}"></script>
 
