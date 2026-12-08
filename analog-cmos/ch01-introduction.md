@@ -17,19 +17,18 @@ analog once it travels over a real wire. So analog circuits are always needed, a
 meets the real world. Why build them as integrated circuits, and why in CMOS? This short chapter answers those questions and sets up how the
 rest of the book works.
 
-## My understanding: why analog? (§1.1.1–1.1.2)
+## Why analog? (§1.1.1–1.1.2)
+{: #why-analog }
 
 **Real-world signals are analog.** Most electronic systems do two things: they **sense** (receive) a signal,
 and then they **process** it to extract information. The signals they sense are analog. For example, an RF
 receiver picks up a radio signal at its antenna, and an ADC must turn it into digital form before the digital
-processing can begin. In principle we could digitize the antenna signal directly and do everything digitally,
-but an ADC good enough to do that would use far more power than a real receiver does. So the sensing
-interface still needs high-performance analog design [1, §1.1.1, pp. 1–2].
+processing can begin [1, §1.1.1, pp. 1–2].
 
-**Even digital signals become analog.** Take a long USB cable carrying hundreds of megabits per second
-between two laptops. Laptop 1 sends the data as a stream of 1s and 0s. Since the data was sent in digital
-form, shouldn't Laptop 2 be able to process it right away? In practice it can't, because the cable has a
-**finite bandwidth**. It attenuates the high frequencies, which distorts the digital waveform by the time it
+**Even digital signals become analog.** For example, take a long USB cable carrying hundreds of megabits per
+second between two laptops. Laptop 1 sends the data as a stream of 1s and 0s. Since the data was sent in
+digital form, shouldn't Laptop 2 be able to process it right away? In practice it can't, because the cable has
+a **[finite bandwidth](#bandwidth)**. It attenuates the high frequencies, which distorts the digital waveform by the time it
 reaches Laptop 2.
 
 So what do we do? Laptop 2 must first **sense** the signal and undo the distortion. Since the cable weakens
@@ -92,6 +91,43 @@ data rates (tens of Gb/s) it doesn't: the analog equalizer is more efficient.
 **General rule.** At lower speeds it is more efficient to digitize the signal and do the work in the digital
 domain. At higher speeds it is more efficient to do the work in the analog domain. Where the boundary sits
 depends on the problem, and it has moved up over time [1, §1.1.2, p. 3].
+
+### Side note: what is bandwidth, and how can a digital signal have frequencies?
+{: #bandwidth }
+
+**Bandwidth** is the range of frequencies a system lets through without losing too much of them. For a
+low-pass system like a cable, it usually means the frequency where the output has dropped to 0.707 of the
+input (−3 dB; see the [transfer function note](#transfer-function)). Below it, signals pass; above it, they
+are more and more attenuated. "**Finite** bandwidth" just means there is such a limit: every real cable has
+one, mainly because of its resistance and capacitance (plus losses in the insulation at high frequency).
+
+**How can 1s and 0s have frequencies?** A digital signal is still a voltage that changes with time, and
+**any** waveform, a pulse train included, can be built by adding sine waves of different frequencies
+(Fourier). Take the fastest pattern, 1 0 1 0 1 0 …:
+
+- It is a square wave. If each bit lasts T<sub>b</sub>, one period (a 1 and a 0) lasts 2T<sub>b</sub>, so its
+  basic (*fundamental*) frequency is f<sub>0</sub> = 1/(2T<sub>b</sub>).
+- A square wave = sine at f<sub>0</sub> + (1/3)·sine at 3f<sub>0</sub> + (1/5)·sine at 5f<sub>0</sub> + …
+- The **low** sines give the rough shape and the level; the **high** ones (3f<sub>0</sub>, 5f<sub>0</sub>, …)
+  are what make the **edges sharp**. Remove them and the square wave turns into a rounded, smeared wave.
+
+So it is not the number of pulses that sets the frequencies; it is **how fast the voltage changes**. Shorter
+bits (higher data rate) and sharper edges mean higher frequencies:
+
+| Data rate | Bit time T<sub>b</sub> | 1010… fundamental f<sub>0</sub> | Harmonics for the edges |
+|---|---|---|---|
+| 480 Mb/s (USB 2.0) | ≈ 2.1 ns | 240 MHz | 720 MHz, 1.2 GHz, … |
+| 10 Gb/s | 0.1 ns | 5 GHz | 15 GHz, 25 GHz, … |
+
+Real data is not always 1010: a long run of 1s changes slowly (low frequencies, down to almost DC), and fast
+toggling gives the highest ones. So a random bit stream contains a **spread** of frequencies, from near 0 up
+to about the bit rate.
+
+**Putting it together:** if the cable's bandwidth is lower than the frequencies the bit stream needs, the
+high ones are lost, the edges smear, and neighboring bits blur into each other. That is exactly what the
+equalizer has to fix.
+
+[↑ Back to the USB example](#why-analog)
 
 ### Side note: what is a transfer function?
 {: #transfer-function }
