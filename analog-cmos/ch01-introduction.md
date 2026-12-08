@@ -36,7 +36,7 @@ So what do we do? Laptop 2 must first **sense** the signal and undo the distorti
 the high frequencies, we amplify those frequencies. A circuit with a response of roughly 1/|H(f)| does
 this, where H(f) is the cable's response. This analog circuit is called an **equalizer** [1, §1.1.2, pp. 2–3].
 
-Here **H(f)** is the cable's **transfer function**: at each frequency f, it tells how much of the signal gets
+Here **H(f)** is the cable's **[transfer function](#transfer-function)**: at each frequency f, it tells how much of the signal gets
 through. For a cable, |H(f)| is close to 1 at low frequencies and falls at high frequencies, so the cable
 acts as a low-pass filter. The equalizer is designed with roughly the inverse response, **1/|H(f)|**: little
 gain at low frequencies and more and more gain at high frequencies. In cascade, the two responses multiply:
@@ -92,6 +92,74 @@ data rates (tens of Gb/s) it doesn't: the analog equalizer is more efficient.
 **General rule.** At lower speeds it is more efficient to digitize the signal and do the work in the digital
 domain. At higher speeds it is more efficient to do the work in the analog domain. Where the boundary sits
 depends on the problem, and it has moved up over time [1, §1.1.2, p. 3].
+
+### Side note: what is a transfer function?
+{: #transfer-function }
+
+A **transfer function** H(f) describes a circuit (or a cable, or a filter) by **how much of each frequency
+gets from its input to its output**:
+
+$$H(f) = \frac{\text{output}(f)}{\text{input}(f)}$$
+
+**How to think about it.** Feed the system a sine wave at one frequency f, with amplitude 1. If the system
+is linear, a sine wave at the **same frequency** comes out. Only two things can change:
+
+- its **size**, given by **\|H(f)\|**: 1 means unchanged, 0.5 means halved, 2 means doubled;
+- its **timing (phase)**, given by **∠H(f)**: how far the sine is shifted in time.
+
+Repeat this for every frequency and plot \|H(f)\|, and you get a curve like the red one in the plot above.
+
+**Applied to the USB cable.**
+
+| Frequency | \|H(f)\| | What happens |
+|---|---|---|
+| Low (slow changes) | ≈ 1 | Gets through almost unchanged |
+| High (fast changes) | ≪ 1 | Mostly lost in the cable |
+
+A square-ish bit stream is made of many sine waves. The low frequencies set the overall level; the
+**high frequencies make the sharp edges**. The cable removes the high ones, so the edges become slow and
+smeared: the middle row of the animation.
+
+**Example: an RC low-pass filter** (a crude model of the cable). A resistor R in series, then a capacitor C
+to ground, with the output taken across C:
+
+$$H(f) = \frac{1}{1 + j\,2\pi f RC}, \qquad |H(f)| = \frac{1}{\sqrt{1+(f/f_c)^2}}, \qquad f_c = \frac{1}{2\pi RC}$$
+
+- **Well below f<sub>c</sub>**: \|H\| ≈ 1, so the signal passes.
+- **At f<sub>c</sub>** (the *corner* or *−3 dB* frequency): \|H\| = 1/√2 ≈ 0.707.
+- **Well above f<sub>c</sub>**: \|H\| ≈ f<sub>c</sub>/f, so it falls **10× for every 10× in frequency**.
+
+Why it works: the capacitor's impedance, 1/(j2πfC), is very large at low f, so it barely loads the output;
+at high f it becomes small and shorts the output to ground.
+
+**Why we plot in dB.** Gain in decibels is
+
+$$|H|_{\text{dB}} = 20\log_{10}|H|$$
+
+| \|H\| | dB | Meaning |
+|---|---|---|
+| 10 | +20 dB | amplified 10× |
+| 2 | ≈ +6 dB | doubled |
+| 1 | 0 dB | unchanged |
+| 0.707 | ≈ −3 dB | the corner frequency of the RC |
+| 0.5 | ≈ −6 dB | halved |
+| 0.1 | −20 dB | only 1/10 gets through |
+
+Two reasons to use dB:
+
+1. **Multiplying becomes adding.** Blocks in series multiply their transfer functions, and since
+   log(a·b) = log a + log b, their dB curves simply **add**. For the cable and equalizer:
+   $$H_\text{total} = H_\text{cable}\cdot H_\text{eq} = |H|\cdot\frac{1}{|H|} = 1 \;\;\Longrightarrow\;\; (-x\ \text{dB}) + (+x\ \text{dB}) = 0\ \text{dB}$$
+   That is why the red and green curves in the plot are mirror images about 0 dB, and the dashed blue line sits
+   at 0 dB.
+2. **Huge ranges fit on one plot, and slopes become straight lines.** Above f<sub>c</sub>, the RC's
+   "10× smaller per 10× in frequency" becomes a straight line with slope **−20 dB/decade**. Each extra pole
+   adds another −20 dB/decade.
+
+The same idea shows up throughout the book written as **H(s)** with s = j2πf (from Ch. 3 on), and Ch. 6
+(Frequency Response) is built entirely around it.
+
+[↑ Back to the equalizer](#eq-freq)
 
 ## Analog design challenges (§1.1.4)
 
