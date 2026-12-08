@@ -6,7 +6,7 @@ nav_order: 1
 
 # Ch. 1: Introduction to Analog Design
 
-Reading notes on Chapter 1 of Razavi, *Design of Analog CMOS Integrated Circuits*, 2nd ed. [[1]](#references).
+Reading notes on Chapter 1 of Prof. Razavi's *Design of Analog CMOS Integrated Circuits*, 2nd ed. [[1]](#references).
 Section numbers and page numbers refer to that book.
 {: .fs-3 }
 
@@ -52,6 +52,24 @@ can only boost so much, so the flat region ends at some frequency.
 frequency; f<sub>c</sub> is the cable's corner frequency. Claude-generated figure with illustrative values; concept after
 [1, Fig. 1.3, p. 3].</small></figcaption>
 </figure>
+
+**Why does the dashed blue line fall at high frequencies?** On this plot the gains are in dB, so two blocks
+in series **add**: cable (dB) + equalizer (dB). The cable's loss keeps growing with frequency, while the
+equalizer's boost is capped, here at +25 dB. That splits the plot into two regions:
+
+| Frequency | Equalizer | Cable + equalizer (dashed blue) |
+|---|---|---|
+| Below ≈13 f<sub>c</sub> (cable loss < 25 dB) | Exactly cancels the cable's loss | 0 dB: **flat** |
+| Above ≈13 f<sub>c</sub> (cable loss > 25 dB) | Stuck at its maximum, +25 dB | Cable loss + 25 dB: **falls**, with the cable's slope |
+
+Why not let 1/|H(f)| keep rising forever? A real equalizer can't, and shouldn't:
+
+1. **Power and gain–bandwidth limits.** Every amplifier's gain eventually rolls off at high frequency,
+   because of its own parasitic capacitances (Ch. 6, Frequency Response).
+2. **Noise.** Boosting high frequencies also boosts high-frequency noise and crosstalk, so too much boost
+   hurts more than it helps (Ch. 7, Noise).
+3. **It's enough.** The response only needs to stay flat up to about the data rate's frequency range. Above
+   that, there is little signal energy worth recovering.
 
 **Animated: a USB bit stream.** Random bits scroll from right to left. Top row: what Laptop 1 sends.
 Middle row: what reaches Laptop 2 through the cable. The slow edges make each bit spill into the next ones
@@ -107,7 +125,7 @@ MOSFETs were slower and noisier than bipolar transistors, so at first CMOS saw o
 
 > "Good analog design requires intuition, rigor, and creativity." [1, §1.4, p. 5]
 
-Razavi describes this as wearing three hats [1, §1.4, p. 5]:
+Prof. Razavi describes this as wearing three hats [1, §1.4, p. 5]:
 
 - **Engineer's hat:** understand a large circuit quickly and intuitively.
 - **Mathematician's hat:** quantify the subtle effects that still matter.

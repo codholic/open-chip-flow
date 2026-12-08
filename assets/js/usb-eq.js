@@ -1,4 +1,4 @@
-/* USB cable + equalizer demo (original drawing, concept after Razavi Fig. 1.3).
+/* USB cable + equalizer demo (original drawing, concept after Prof. Razavi's Fig. 1.3).
    1) #eq-freq : static plot of |H(f)|, 1/|H(f)| and their product.
    2) #eq-anim : animated bit stream: sent -> after cable (low-pass) -> after equalizer. */
 (function () {
@@ -56,6 +56,16 @@
         'stroke-width': 2.5, 'stroke-dasharray': i === 2 ? '6 4' : 'none' }, svg);
       label(svg, L + 42, T + 18 + i * 18, c.name, c.color);
     });
+    // marker: frequency where cable loss = equalizer's max boost (bisection on log f)
+    var lo = 1, hi = fmax;
+    for (var it = 0; it < 40; it++) { var m = Math.sqrt(lo * hi); if (-Hc(m) < cap) lo = m; else hi = m; }
+    var fx = X(lo);
+    el('line', { x1: fx, x2: fx, y1: T, y2: H - B, stroke: '#7a5c00', 'stroke-width': 1.5, 'stroke-dasharray': '2 3' }, svg);
+    label(svg, fx - 6, Y(cap) - 6, 'max boost +' + cap + ' dB', '#7a5c00', 'end');
+    label(svg, fx - 6, Y(cap) + 10, 'reached at ≈' + lo.toFixed(0) + 'fᴄ', '#7a5c00', 'end');
+    label(svg, (X(1) + fx) / 2, Y(0) - 8, 'flat (0 dB)', C.sent, 'middle');
+    label(svg, fx + 6, Y(-8), 'falls:', C.sent);
+    label(svg, fx + 6, Y(-8) + 15, 'boost used up', C.sent);
   }
 
   /* ---------- 2) Animated bit stream ---------- */

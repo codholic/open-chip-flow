@@ -31,7 +31,7 @@ Then: a SAR ADC with the same flow.
 
 ## Book notes
 
-[Design of Analog CMOS IC notes](analog-cmos/): Razavi's book, chapter by chapter, with each circuit built and
+[Design of Analog CMOS IC notes](analog-cmos/): Prof. Razavi's book, chapter by chapter, with each circuit built and
 simulated in this flow.
 
 ## How each step is written
