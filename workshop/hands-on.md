@@ -81,16 +81,66 @@ update robot: it opens its own pull request, which starts more runs. Ignore them
 
 1. Go back to the **Code** tab and click `info.yaml`.
 2. Click the **pencil** icon (Edit this file), top right of the file.
-3. Fill in the first three lines between the quotes, for example:
+3. Select all (**Ctrl + A**, on a Mac **Cmd + A**), delete, paste this, and put **your name** in `author`:
 
 ```yaml
+# Tiny Tapeout project information
+project:
   title:        "My first chip: 8-bit counter"
   author:       "Your Name"
   discord:      ""
   description:  "Counts up on every clock while input 0 is on"
+  language:     "Verilog"
+  clock_hz:     50000000
+  tiles: "1x1"
+  top_module:  "tt_um_example"
+  source_files:
+    - "project.v"
+
+pinout:
+  # Inputs
+  ui[0]: "count enable"
+  ui[1]: ""
+  ui[2]: ""
+  ui[3]: ""
+  ui[4]: ""
+  ui[5]: ""
+  ui[6]: ""
+  ui[7]: ""
+
+  # Outputs
+  uo[0]: "count bit 0"
+  uo[1]: "count bit 1"
+  uo[2]: "count bit 2"
+  uo[3]: "count bit 3"
+  uo[4]: "count bit 4"
+  uo[5]: "count bit 5"
+  uo[6]: "count bit 6"
+  uo[7]: "count bit 7"
+
+  # Bidirectional pins
+  uio[0]: ""
+  uio[1]: ""
+  uio[2]: ""
+  uio[3]: ""
+  uio[4]: ""
+  uio[5]: ""
+  uio[6]: ""
+  uio[7]: ""
+
+# Do not change!
+yaml_version: 6
 ```
 
 Then click **Commit changes...** → **Commit changes**.
+
+| Field | Meaning |
+|---|---|
+| `title`, `author`, `description` | your chip's name and yours: they appear in the chip's datasheet |
+| `clock_hz` | the clock you plan to use: 50 MHz |
+| `tiles: "1x1"` | the size: one tile, about 160 × 100 µm |
+| `top_module` | the name of the Verilog module that is the chip (Step 5b) |
+| `pinout` | what each pin does: the datasheet shows it, and the check fails if it is empty |
 
 {: .fail }
 Keep the **spaces at the start** of each line and the **quotes**. YAML files break if the indentation changes.
@@ -281,6 +331,7 @@ Your viewer page stays online at `https://<your-username>.github.io/my-first-chi
 | `viewer` failed: Pages not enabled, or "Multiple artifacts named github-pages" | Step 3: set Pages → Source → **GitHub Actions**. Then on the run page click **Re-run all jobs**. |
 | `test` or `gl_test` failed | Open the failed job: the `assert` message says what went wrong. Check you pasted **both** files from Step 5. |
 | `gds` failed in synthesis or lint | A typo in `project.v`. Open the log, find the first `Error` and the line number. Paste the file again. |
+| `docs` failed: *Please fill in the 'pinout' section* | Step 4a: paste the whole `info.yaml` again (it has the pinout). |
 | `docs` failed: *Missing 'How it works' section* | Step 4b: replace the placeholder text in `docs/info.md`. |
 | `gds` failed: *Project title cannot be empty* | Step 4a: fill in `title`, `author`, `description` in `info.yaml`. |
 | The run waits in **Queued** | Many people are building at the same time. It will start; give it a few minutes. |
