@@ -310,18 +310,29 @@ Only the newest run counts.
 
 ## Step 7: See your chip · 5 min
 
-On the run page, click **Summary** (top left) and scroll down.
+### 3D: your chip's own web page
 
-You should see:
+Open `https://<your-username>.github.io/my-first-chip/` (your GitHub username, in a new tab).
 
-- **Cell usage**: how many of each SKY130 cell the tools used: flip-flops (`dfxtp`), adder gates (`xor`, `and`, ...), buffers, and **fill** and **tap** cells.
-- A **2D picture** of your layout.
-- A link to the **3D viewer**. Open it: drag to turn the chip, scroll to zoom. The layers stack up: the silicon at the bottom, then poly (transistor gates), then the metal wires.
+What it does: the `viewer` job put your layout on this page; it jumps straight to the Tiny Tapeout **3D viewer**.
+
+You should see: your chip in 3D. **Drag** to turn it, **scroll** to zoom. The layers stack up: silicon at the bottom,
+then poly (the transistor gates), then the metal wires. Zoom into the middle to find your 8 flip-flops and the adder.
+
+### 2D picture and the list of gates
+
+1. Go back to the run page (Actions → your newest **gds** run) and stay on **Summary**.
+2. In a narrow window GitHub may open the job list as a panel: close it with **✕**.
+3. **Scroll down past the job boxes** (`gds` → `precheck`, `gl_test`, `viewer`). Below them each job has a report.
+
+You should see, in the **gds** report: the **cell usage** table (how many of each SKY130 cell: flip-flops `dfxtp`,
+adder gates, buffers, **fill** and **tap** cells) and a **2D picture** of your layout.
+Picture missing? At the very bottom, **Artifacts** → `gds_render` downloads it as a PNG.
 
 **🎉 That is your chip.** Real layout, real factory rules, made from your Verilog.
 
 {: .why }
-Your viewer page stays online at `https://<your-username>.github.io/my-first-chip/`. Send it to your friends.
+Your 3D page stays online. Send the link to your friends.
 
 ## If it fails
 
