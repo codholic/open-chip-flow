@@ -1,0 +1,276 @@
+---
+title: "2. Hands-on: your chip in the browser"
+parent: One-hour workshop
+nav_order: 2
+---
+
+# Hands-on: make your chip layout in the browser
+{: .no_toc }
+
+You write a small circuit in Verilog: an **8-bit counter**. GitHub's computers then run the open-source chip tools
+(Yosys, OpenROAD, LibreLane) with the **SkyWater SKY130** PDK and build the layout of your chip.
+At the end you zoom into your own logic gates and wires, in 2D and 3D.
+
+**What you need:** a laptop with a web browser (Chrome, Edge, Firefox or Safari) and a free GitHub account.
+**Nothing to install.** Windows, macOS and Linux all work the same way.
+Time: about 30 minutes, of which about 10 minutes is waiting for the build.
+
+{: .why }
+This is the real thing. The repository you make is the **Tiny Tapeout submission template**: the same files,
+tools and checks that put designs on real chips. Submitting it to a shuttle later is one extra step.
+
+{: .untested }
+Being tested: these steps are new (December 2026). The counter and its test pass in simulation; the GitHub build is being checked step by step.
+
+1. TOC
+{:toc}
+
+---
+
+## Step 1: Sign in to GitHub · 2 min
+
+Open <https://github.com> and sign in.
+
+No account yet? Click **Sign up**, enter your email, a password and a username, and **confirm the email**
+(GitHub sends you a code). Your username becomes part of your chip's web address, so pick one you like.
+
+{: .fail }
+**Not verified?** New accounts that have not confirmed their email cannot run the build (Actions). Check your inbox
+(and the spam folder) for the email from GitHub first.
+
+## Step 2: Copy the Tiny Tapeout template · 2 min
+
+1. Open <https://github.com/TinyTapeout/ttsky-verilog-template>.
+2. Click the green **Use this template** button (top right), then **Create a new repository**.
+3. **Owner**: you. **Repository name**: `my-first-chip`.
+4. Keep it **Public**. Click **Create repository**.
+
+What it does: makes your own copy of the project, with all its files, under your account.
+
+You should see: your new repository `your-username/my-first-chip`, with folders `src`, `test`, `docs` and the file `info.yaml`.
+
+| File | What it is |
+|---|---|
+| `src/project.v` | **your circuit**, in Verilog |
+| `test/test.py` | a test that checks the circuit does the right thing |
+| `info.yaml` | your chip's name, your name, and a short description |
+| `src/config.json` | settings for the layout tools (don't change it today) |
+
+{: .why }
+**Why public?** On a free account, GitHub runs the build for free and shows your chip's web page only for public
+repositories. Open source is the point: anyone can see your chip.
+
+## Step 3: Turn on Actions and Pages · 2 min
+
+GitHub **Actions** runs the chip tools for you. GitHub **Pages** shows the 3D viewer of your chip.
+
+1. Click the **Actions** tab. If you see a green button like **I understand my workflows, go ahead and enable them**, click it.
+2. Click the **Settings** tab → **Pages** (left menu).
+3. Under **Build and deployment** → **Source**, choose **GitHub Actions**.
+
+{: .why }
+The Actions tab may already show a run that started when you made the copy. Ignore it: the run that counts comes
+after your own design in Step 5.
+
+## Step 4: Put your name on the chip (`info.yaml`) · 3 min
+
+1. Go back to the **Code** tab and click `info.yaml`.
+2. Click the **pencil** icon (Edit this file), top right of the file.
+3. Fill in the first three lines between the quotes, for example:
+
+```yaml
+  title:        "My first chip: 8-bit counter"
+  author:       "Your Name"
+  discord:      ""
+  description:  "Counts up on every clock while input 0 is on"
+```
+
+Then click **Commit changes...** → **Commit changes**.
+
+{: .fail }
+Keep the **spaces at the start** of each line and the **quotes**. YAML files break if the indentation changes.
+
+## Step 5: Write your circuit and its test · 6 min
+
+You change two files. Do the **test first**, then the circuit.
+
+### 5a: The test (`test/test.py`)
+
+Go to **Code** → folder `test` → `test.py` → pencil icon. Select everything (**Ctrl + A**, on a Mac **Cmd + A**),
+delete it, and paste this:
+
+```python
+# SPDX-FileCopyrightText: © 2024 Tiny Tapeout
+# SPDX-License-Identifier: Apache-2.0
+
+import cocotb
+from cocotb.clock import Clock
+from cocotb.triggers import ClockCycles, FallingEdge
+
+
+@cocotb.test()
+async def test_counter(dut):
+    # 100 kHz clock
+    cocotb.start_soon(Clock(dut.clk, 10, unit="us").start())
+
+    # Reset for 5 clocks
+    await FallingEdge(dut.clk)
+    dut.ena.value = 1
+    dut.ui_in.value = 0
+    dut.uio_in.value = 0
+    dut.rst_n.value = 0
+    await ClockCycles(dut.clk, 5)
+    await FallingEdge(dut.clk)
+    assert dut.uo_out.value == 0, "after reset the count should be 0"
+
+    # Switch on ui_in[0]: count 10 clocks
+    dut.rst_n.value = 1
+    dut.ui_in.value = 1
+    await ClockCycles(dut.clk, 10)
+    await FallingEdge(dut.clk)
+    dut._log.info(f"count = {int(dut.uo_out.value)}")
+    assert dut.uo_out.value == 10, "after 10 clocks the count should be 10"
+
+    # Switch off ui_in[0]: the count must stay
+    dut.ui_in.value = 0
+    await ClockCycles(dut.clk, 5)
+    await FallingEdge(dut.clk)
+    assert dut.uo_out.value == 10, "with ui_in[0] = 0 the count should hold"
+```
+
+**Commit changes...** → **Commit changes**.
+
+What it does: resets the counter, lets it count for 10 clock ticks, and checks the output is 10. Then it switches
+counting off and checks the value stays at 10.
+
+### 5b: The circuit (`src/project.v`)
+
+**Code** → folder `src` → `project.v` → pencil icon. Select all, delete, paste this, and **change `Your Name`** on line 2:
+
+```verilog
+/*
+ * Copyright (c) 2026 Your Name
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+`default_nettype none
+
+// My first chip: an 8-bit counter.
+// Switch ui_in[0] on and it counts up by 1 on every clock edge.
+// Its value is shown on the 8 output pins uo_out.
+module tt_um_example (
+    input  wire [7:0] ui_in,    // 8 input pins
+    output wire [7:0] uo_out,   // 8 output pins
+    input  wire [7:0] uio_in,   // 8 in/out pins (not used here)
+    output wire [7:0] uio_out,
+    output wire [7:0] uio_oe,
+    input  wire       ena,      // always 1, ignore it
+    input  wire       clk,      // clock
+    input  wire       rst_n     // reset: 0 = reset
+);
+
+  reg [7:0] count;              // 8 flip-flops that remember the count
+
+  always @(posedge clk) begin
+    if (!rst_n)
+      count <= 8'd0;            // reset: back to 0
+    else if (ui_in[0])
+      count <= count + 8'd1;    // count up by 1
+  end
+
+  assign uo_out  = count;       // show the count on the output pins
+  assign uio_out = 0;           // the in/out pins are not used
+  assign uio_oe  = 0;
+
+  // tell the tools the unused inputs are unused on purpose
+  wire _unused = &{ena, ui_in[7:1], uio_in, 1'b0};
+
+endmodule
+```
+
+**Commit changes...** → write a message like `My counter` → **Commit changes**.
+
+(Copy trouble? The two files are also here: [project.v]({{ '/assets/files/workshop/tt/project.v' | relative_url }}) ·
+[test.py]({{ '/assets/files/workshop/tt/test.py' | relative_url }}).)
+
+| Line | What it becomes on the chip |
+|---|---|
+| `reg [7:0] count` | 8 **flip-flops**: tiny memories, one per bit |
+| `always @(posedge clk)` | everything inside happens at each rising edge of the clock |
+| `count + 8'd1` | an **adder**: made of logic gates |
+| `if (!rst_n)` | reset: when the reset pin is 0, the count goes back to 0 |
+| `assign uo_out = count` | wires from the flip-flops to the 8 output pins |
+
+{: .why }
+**Why these pin names?** Every Tiny Tapeout design has the same pins: 8 inputs `ui_in`, 8 outputs `uo_out`,
+8 in/out pins `uio_*`, plus `clk` and `rst_n`. That is how hundreds of designs share one chip.
+
+## Step 6: Watch the tools build your chip · 5–10 min
+
+Click the **Actions** tab. Each commit started a new run; the **newest one is at the top**. Click the newest **gds** run.
+
+You should see: a chain of jobs. Click **gds** to watch the log scroll by. In this job the tools:
+
+| Stage | What happens |
+|---|---|
+| Synthesis (Yosys) | Verilog → a netlist of SKY130 logic gates and flip-flops |
+| Floorplan | the block size (one Tiny Tapeout tile, about 160 × 100 µm), pins, power lines |
+| Placement | every gate gets its place in a row |
+| Clock tree | buffers so the clock reaches all 8 flip-flops at the same time |
+| Routing | the metal wires between the gates |
+| Checks | DRC (factory rules), LVS (layout = netlist), timing |
+
+After about 5–10 minutes all jobs have a **green tick**: `gds`, `precheck`, `gl_test` (your test, run on the real gates) and `viewer`.
+
+{: .why }
+**While you wait:** this is the same flow as an industry digital flow, run by free tools on a free server. A red
+cross on an **older** run (from Step 4 or 5a) is normal: at that point the test and the circuit did not match yet.
+Only the newest run counts.
+
+## Step 7: See your chip · 5 min
+
+On the run page, click **Summary** (top left) and scroll down.
+
+You should see:
+
+- **Cell usage**: how many of each SKY130 cell the tools used: flip-flops (`dfxtp`), adder gates (`xor`, `and`, ...), buffers, and **fill** and **tap** cells.
+- A **2D picture** of your layout.
+- A link to the **3D viewer**. Open it: drag to turn the chip, scroll to zoom. The layers stack up: the silicon at the bottom, then poly (transistor gates), then the metal wires.
+
+**🎉 That is your chip.** Real layout, real factory rules, made from your Verilog.
+
+{: .why }
+Your viewer page stays online at `https://<your-username>.github.io/my-first-chip/`. Send it to your friends.
+
+## If it fails
+
+| What you see | Fix |
+|---|---|
+| The Actions tab shows no runs | Step 3: enable the workflows. Then make any small commit (e.g. add a word to `docs/info.md`). |
+| `viewer` failed: Pages not enabled, or "Multiple artifacts named github-pages" | Step 3: set Pages → Source → **GitHub Actions**. Then on the run page click **Re-run all jobs**. |
+| `test` or `gl_test` failed | Open the failed job: the `assert` message says what went wrong. Check you pasted **both** files from Step 5. |
+| `gds` failed in synthesis or lint | A typo in `project.v`. Open the log, find the first `Error` and the line number. Paste the file again. |
+| `docs` failed | A field in `info.yaml` is empty or a quote is missing (Step 4). |
+| The run waits in **Queued** | Many people are building at the same time. It will start; give it a few minutes. |
+
+---
+
+## More time? Make it yours
+
+**Count down instead of up.** In `src/project.v` change `count + 8'd1` to `count - 8'd1` and commit.
+
+The `gl_test` job now **fails**: the test still expects 10, but counting down from 0 gives 255, 254, ... 246.
+That is exactly what a test is for. Now fix the test: in `test/test.py` change both `== 10` to `== 246`, commit,
+and everything goes green again.
+
+More ideas: count by 2; use `ui_in[1]` to choose up or down; show the count only when `ui_in[2]` is on.
+
+## Next steps
+
+- **Do it again at home** with this page, at your own pace.
+- **Look at the layout in KLayout** on your own laptop: on the run's Summary page, scroll to **Artifacts** and
+  download the zip; the GDS file is inside. Then follow [3. Tools on your laptop](before.html).
+- **Get it made for real**: rename the module to `tt_um_<yourname>_counter` in `src/project.v`, `info.yaml`
+  (`top_module`) and `test/tb.v`, then submit at [app.tinytapeout.com](https://app.tinytapeout.com) when a shuttle is open.
+  See [the slides](slides.html) for options and deadlines.
+- **Learn more Verilog**: [HDLBits](https://hdlbits.01xz.net), [Tiny Tapeout digital design lessons](https://tinytapeout.com/digital_design/).

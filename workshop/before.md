@@ -1,12 +1,15 @@
 ---
-title: "0. Before the workshop: setup"
-parent: One-day workshop
-nav_order: 1
+title: "3. Dig deeper: tools on your laptop"
+parent: One-hour workshop
+nav_order: 3
 ---
 
-# 0. Before the workshop: setup
+# Dig deeper: all the chip tools on your own laptop
 
-Do this **at home, with good internet, a few days before**. It takes 1–2 hours, mostly waiting for the download
+After the workshop, install the full set of tools on your own laptop (Windows, macOS or Linux).
+Then you can run the digital flow yourself ([4](digital.html)), look at your layout in KLayout, and design analog circuits ([5](analog.html)).
+
+Do this **at home, with good internet**. It takes 1–2 hours, mostly waiting for the download
 (about 4 GB, about 17 GB on disk once installed).
 
 At the end you have a Linux desktop with all chip tools, open in your web browser.
@@ -144,14 +147,14 @@ You should see: the KLayout window opens. Close it.
 
 You should see: `LibreLane v3...`
 
-**All four worked? You are ready for the workshop.** 🎉
+**All four worked? Your tools are ready.** Next: [4. The counter on your laptop](digital.html). 🎉
 
 {: .fail }
-Something failed? Note the exact error message (take a screenshot) and come to the help desk at 08:30.
+Something failed? Note the exact error message (take a screenshot) and see the [Problems](../problems.html) page or the full setup pages: [Windows](../setup/windows.html), [Mac](../setup/mac.html), [Linux](../setup/linux.html).
 
 ## Stop and start again
 
 - **Stop:** close the browser tab. Then quit Docker Desktop (Windows: right-click the whale in the taskbar → Quit;
   Mac: whale in the menu bar → Quit). Your files in `eda/designs` stay.
-- **Start again** (e.g. on the workshop morning): start Docker Desktop, wait for "Engine running", run
+- **Start again** (e.g. the next day): start Docker Desktop, wait for "Engine running", run
   `start_vnc.bat` (Windows) or `./start_vnc.sh` (Mac/Linux) again, open the link. The second time it starts in seconds.

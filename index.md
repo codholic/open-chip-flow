@@ -9,9 +9,8 @@ My notes for designing a chip with **free, open-source tools**, written step by 
 No Claude, no ChatGPT needed to follow along: just copy each command.
 
 {: .why }
-**Here for the workshop?** Start at [One-day workshop](workshop/): the schedule, the
-[setup to do at home](workshop/before.html), and the [analog](workshop/analog.html) and
-[digital](workshop/digital.html) parts. Works on Windows, macOS and Linux.
+**Here for the workshop?** Start at [One-hour workshop](workshop/): the [slides](workshop/slides.html) and the
+[hands-on](workshop/hands-on.html): your own chip layout, made in the browser. Nothing to install; Windows, macOS and Linux all work.
 
 ## The flow
 

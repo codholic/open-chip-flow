@@ -1,10 +1,13 @@
 ---
-title: "B. Digital: counter to GDS"
-parent: One-day workshop
-nav_order: 3
+title: "4. Dig deeper: counter with LibreLane on your laptop"
+parent: One-hour workshop
+nav_order: 4
 ---
 
-# Part B: digital counter, Verilog to layout
+# Dig deeper: the digital counter on your own laptop
+
+The same 8-bit counter as in the [hands-on](hands-on.html), but now **you** run every tool on your own laptop,
+instead of GitHub doing it for you. You need the tools from [3. Tools on your laptop](before.html).
 
 In analog you drew every transistor. In digital you **describe what the circuit does** in Verilog, and the tools do
 the rest: pick the logic gates from the sky130 standard-cell library, place them, connect them, and check the result.
@@ -117,7 +120,7 @@ You should see: `count` goes 0, 1, 2, … 10 while `en` is high, then stays at 1
 | `DIE_AREA` | the chip block is 100 µm × 100 µm |
 | `PL_TARGET_DENSITY_PCT` | how tightly the cells are packed (50 %) |
 
-The PDK (sky130A) and the cell library (`sky130_fd_sc_hd`) come from your `.designinit`, set up [before the workshop](before.html#s2-choose-the-sky130-pdk).
+The PDK (sky130A) and the cell library (`sky130_fd_sc_hd`) come from your `.designinit`, set up in [3. Tools on your laptop](before.html#s2-choose-the-sky130-pdk).
 
 ## B5: Make the layout (LibreLane) · 10 min
 

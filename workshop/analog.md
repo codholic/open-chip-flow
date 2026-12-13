@@ -1,10 +1,14 @@
 ---
-title: "A. Analog: inverter"
-parent: One-day workshop
-nav_order: 2
+title: "5. Dig deeper: analog inverter"
+parent: One-hour workshop
+nav_order: 5
 ---
 
-# Part A: analog inverter, schematic to post-layout
+# Dig deeper: the analog inverter, schematic to post-layout
+
+For those who want to go further: in analog design you draw **every transistor yourself**. This part was planned for a
+full-day workshop; the times below are a guide for doing it on your own.
+You need the tools from [3. Tools on your laptop](before.html).
 
 A CMOS inverter is one PMOS and one NMOS. It is the smallest circuit that goes through **every step** a real analog
 chip goes through. Each session below says what to do, links to the detailed steps, and ends with a
@@ -43,7 +47,7 @@ Follow: [2. Simulation](../inverter/simulation.html), Steps 2.1 – 2.8.
 **Checkpoint A2:** the graph shows `out` going **low when `in` is high** and the other way round.
 
 {: .why }
-This is the most important check of the day: if the schematic is wrong, everything after it is wrong too.
+This is the most important check of all: if the schematic is wrong, everything after it is wrong too.
 
 ## A3 – A6: Layout, DRC, LVS, post-layout simulation (KLayout) · coming soon
 
@@ -57,7 +61,7 @@ These sessions will use **KLayout** and are being written. Check back before the
 | A5 LVS | check that the layout is the same circuit as the schematic | 30 min |
 | A6 Post-layout simulation | add the wire capacitances from the layout and simulate again: a little slower | 30 min (demo) |
 
-Meanwhile, go to [Part B: digital](digital.html): there KLayout already shows you a finished chip layout.
+Meanwhile, go to [4. The counter on your laptop](digital.html): there KLayout already shows you a finished chip layout.
 
 ---
 
