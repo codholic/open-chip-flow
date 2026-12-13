@@ -69,10 +69,13 @@ GitHub **Actions** runs the chip tools for you. GitHub **Pages** shows the 3D vi
 3. Under **Build and deployment** → **Source**, choose **GitHub Actions**.
 
 {: .why }
-The Actions tab may already show a run that started when you made the copy. Ignore it: the run that counts comes
-after your own design in Step 5.
+**Red crosses already?** Making the copy started a first set of runs called **Initial commit**. `gds` and `docs`
+fail there, which is normal: `gds` says *Project title cannot be empty*, because `info.yaml` is still empty
+(you fill it in Step 4). Runs named **Dependabot** or **Dependency Graph** are GitHub's own update robot: ignore them.
 
-## Step 4: Put your name on the chip (`info.yaml`) · 3 min
+## Step 4: Put your name on the chip · 4 min
+
+### 4a: `info.yaml`
 
 1. Go back to the **Code** tab and click `info.yaml`.
 2. Click the **pencil** icon (Edit this file), top right of the file.
@@ -89,6 +92,32 @@ Then click **Commit changes...** → **Commit changes**.
 
 {: .fail }
 Keep the **spaces at the start** of each line and the **quotes**. YAML files break if the indentation changes.
+
+### 4b: `docs/info.md`
+
+This page becomes your project's page in the chip's datasheet. Open folder `docs` → `info.md` → pencil icon,
+select all, delete, and paste:
+
+```markdown
+## How it works
+
+An 8-bit counter. While input 0 (ui_in[0]) is 1, it adds 1 on every rising clock edge.
+The count is shown on the 8 outputs (uo_out). Reset sets it to 0.
+
+## How to test
+
+Reset the chip, set input 0 to 1 and give clock pulses: the outputs count 0, 1, 2, ...
+Set input 0 to 0 and the count stays.
+
+## External hardware
+
+None.
+```
+
+**Commit changes...** → **Commit changes**.
+
+{: .why }
+The `docs` check fails if *How it works* or *How to test* still has the template's placeholder text.
 
 ## Step 5: Write your circuit and its test · 6 min
 
@@ -250,7 +279,8 @@ Your viewer page stays online at `https://<your-username>.github.io/my-first-chi
 | `viewer` failed: Pages not enabled, or "Multiple artifacts named github-pages" | Step 3: set Pages → Source → **GitHub Actions**. Then on the run page click **Re-run all jobs**. |
 | `test` or `gl_test` failed | Open the failed job: the `assert` message says what went wrong. Check you pasted **both** files from Step 5. |
 | `gds` failed in synthesis or lint | A typo in `project.v`. Open the log, find the first `Error` and the line number. Paste the file again. |
-| `docs` failed | A field in `info.yaml` is empty or a quote is missing (Step 4). |
+| `docs` failed: *Missing 'How it works' section* | Step 4b: replace the placeholder text in `docs/info.md`. |
+| `gds` failed: *Project title cannot be empty* | Step 4a: fill in `title`, `author`, `description` in `info.yaml`. |
 | The run waits in **Queued** | Many people are building at the same time. It will start; give it a few minutes. |
 
 ---
