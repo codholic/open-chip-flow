@@ -71,7 +71,9 @@ GitHub **Actions** runs the chip tools for you. GitHub **Pages** shows the 3D vi
 {: .why }
 **Red crosses already?** Making the copy started a first set of runs called **Initial commit**. `gds` and `docs`
 fail there, which is normal: `gds` says *Project title cannot be empty*, because `info.yaml` is still empty
-(you fill it in Step 4). Runs named **Dependabot** or **Dependency Graph** are GitHub's own update robot: ignore them.
+(you fill it in Step 4). Runs by **dependabot[bot]** (for example *Bump pytest ...*, on a branch called `dependabot/...`) come from GitHub's
+update robot: it opens its own pull request, which starts more runs. Ignore them all.
+**Rule: only look at runs with the blue tag `main` and your own commit message.**
 
 ## Step 4: Put your name on the chip · 4 min
 
@@ -236,7 +238,7 @@ endmodule
 
 ## Step 6: Watch the tools build your chip · 5–10 min
 
-Click the **Actions** tab. Each commit started a new run; the **newest one is at the top**. Click the newest **gds** run.
+Click the **Actions** tab. Each commit started new runs; the newest are at the top. Click the newest **gds** run with the tag **`main`** and your message `My counter` (skip anything by `dependabot[bot]`).
 
 You should see: a chain of jobs. Click **gds** to watch the log scroll by. In this job the tools:
 
