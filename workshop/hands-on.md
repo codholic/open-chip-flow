@@ -13,14 +13,13 @@ At the end you zoom into your own logic gates and wires, in 2D and 3D.
 
 **What you need:** a laptop with a web browser (Chrome, Edge, Firefox or Safari) and a free GitHub account.
 **Nothing to install.** Windows, macOS and Linux all work the same way.
-Time: about 30 minutes, of which about 10 minutes is waiting for the build.
+Time: about 30 minutes, of which about 5 minutes is waiting for the build.
+
+Tested 2026-12-13 on GitHub (template `ttsky-verilog-template`, SKY130): all checks green (gds, precheck, gl_test, viewer, test, docs), build 4–5 minutes.
 
 {: .why }
 This is the real thing. The repository you make is the **Tiny Tapeout submission template**: the same files,
 tools and checks that put designs on real chips. Submitting it to a shuttle later is one extra step.
-
-{: .untested }
-Being tested: these steps are new (December 2026). The counter and its test pass in simulation; the GitHub build is being checked step by step.
 
 1. TOC
 {:toc}
@@ -312,12 +311,28 @@ Only the newest run counts.
 
 ### 3D: your chip's own web page
 
-Open `https://<your-username>.github.io/my-first-chip/` (your GitHub username, in a new tab).
+Open `https://<your-username>.github.io/my-first-chip/` in a new tab (put in your GitHub username).
+It jumps to the Tiny Tapeout **3D viewer** within a second.
 
-What it does: the `viewer` job put your layout on this page; it jumps straight to the Tiny Tapeout **3D viewer**.
+If it does not jump, open the viewer directly with your file (change `your-username`):
 
-You should see: your chip in 3D. **Drag** to turn it, **scroll** to zoom. The layers stack up: silicon at the bottom,
-then poly (the transistor gates), then the metal wires. Zoom into the middle to find your 8 flip-flops and the adder.
+    https://gds-viewer.tinytapeout.com/?pdk=sky130A&model=https://your-username.github.io/my-first-chip/tinytapeout.oas
+
+You should see: your chip in 3D after a few seconds.
+
+| To | Do |
+|---|---|
+| turn the chip | drag with the mouse or trackpad |
+| zoom | scroll, or pinch on the trackpad |
+| move sideways | right-drag, or two-finger drag |
+| see under the metal | untick metal layers in the **layer list** on the right |
+
+The layers stack up: silicon (diffusion) at the bottom, then poly (the transistor gates), then the metal wires.
+
+{: .why }
+**Is this really my chip?** Yes. The viewer is a free web app from Tiny Tapeout, but what it shows is **your** layout:
+the file `tinytapeout.oas` that **your** `gds` job built from **your** Verilog, and your `viewer` job put on **your**
+GitHub Pages. Look at the address: `model=` points to your own file. Change the Verilog, commit, and the 3D view changes too.
 
 ### 2D picture and the list of gates
 
@@ -328,6 +343,12 @@ then poly (the transistor gates), then the metal wires. Zoom into the middle to 
 You should see, in the **gds** report: the **cell usage** table (how many of each SKY130 cell: flip-flops `dfxtp`,
 adder gates, buffers, **fill** and **tap** cells) and a **2D picture** of your layout.
 Picture missing? At the very bottom, **Artifacts** → `gds_render` downloads it as a PNG.
+
+![2D layout of the 8-bit counter in one Tiny Tapeout tile: the logic is the small cluster at the top centre next to the pins; the rest of the tile is rows of fill and tap cells]({{ '/assets/img/workshop/hands-on-2d-render.png' | relative_url }})
+
+*My run (2026-12-13). The logic (8 flip-flops, the adder, buffers) is the small cluster at the **top centre**, close to
+the pins on the top edge. Everything else is rows of **fill** and **tap** cells: one tile is much bigger than this
+small design needs.*
 
 **🎉 That is your chip.** Real layout, real factory rules, made from your Verilog.
 
