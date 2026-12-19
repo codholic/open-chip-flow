@@ -1,0 +1,24 @@
+<!-- Comments under every page (giscus = GitHub Discussions, category Q&A).
+     Turn off on one page with `comments: false` in its front matter. -->
+{% if page.comments != false %}
+<hr>
+<h2 id="questions-and-comments">Questions and comments</h2>
+<p>Stuck on a step, or found a mistake? Ask below (needs a free GitHub account).
+Your question also appears in the <a href="https://github.com/codholic/open-chip-flow/discussions">community forum</a>.</p>
+<script src="https://giscus.app/client.js"
+        data-repo="codholic/open-chip-flow"
+        data-repo-id="R_kgDOV1rbHg"
+        data-category="Q&A"
+        data-category-id="DIC_kwDOV1rbHs4DN2ob"
+        data-mapping="pathname"
+        data-strict="1"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="light"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script>
+{% endif %}
