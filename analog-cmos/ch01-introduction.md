@@ -72,7 +72,8 @@ Why not let 1/|H(f)| keep rising forever? A real equalizer can't, and shouldn't:
 
 **Animated: a USB bit stream.** Random bits scroll from right to left. Top row: what Laptop 1 sends.
 Middle row: what reaches Laptop 2 through the cable. The slow edges make each bit spill into the next ones
-(intersymbol interference), so a digital gate could misread them. Bottom row: after the equalizer, the
+(intersymbol interference, explained with its own animation in the [side note](#isi)), so a digital gate
+could misread them. Bottom row: after the equalizer, the
 edges are sharp again.
 
 <figure>
@@ -196,6 +197,59 @@ The same idea shows up throughout the book written as **H(s)** with s = j2πf (f
 (Frequency Response) is built entirely around it.
 
 [↑ Back to the equalizer](#eq-freq)
+
+### Side note: what is intersymbol interference (ISI)?
+{: #isi }
+
+A **symbol** is one value sent down the wire; here, one bit. **Inter**symbol interference means one bit
+interfering with the **other** bits around it.
+
+**One bit alone.** Send a single 1 (a short pulse) through the cable. Because the cable has lost the high
+frequencies (see the [bandwidth note](#bandwidth)), the output can't jump. It rises slowly during the bit's
+own time, and when the bit ends it doesn't drop back to 0 at once: it decays slowly. That slow decay is the
+bit's **tail**, and it lasts into the time slots of the next bits.
+
+**How the receiver reads bits.** Once per bit, at the end of the bit, it samples the voltage and compares it
+with a **threshold** halfway between 0 and 1: above means 1, below means 0. The voltage at that moment is
+
+$$\text{sample} = \underbrace{\text{own part of this bit}}_{\text{what we want}} + \underbrace{\text{tails of all earlier bits}}_{\text{ISI}}$$
+
+The tails are the ISI. They are a problem because they depend on **what was sent before**, so the same bit
+can look different every time:
+
+| Pattern | What the tails do | Result |
+|---|---|---|
+| A lone 1 after several 0s | No help from earlier tails, and the bit itself doesn't have time to rise past the threshold | Read as **0** |
+| A 0 right after a long run of 1s | The 1s' tails are still high when the 0 is sampled | Read as **1** |
+
+**Why faster data makes it worse.** The cable's slowness is set by its time constant τ (for an RC model,
+τ = RC = 1/(2πf<sub>c</sub>)). If τ is much shorter than the bit time T<sub>b</sub>, each tail has died out
+before the next sample, and there is no ISI. Raise the data rate and T<sub>b</sub> shrinks while τ stays the
+same, so the tails reach further into the following bits. In frequency terms: ISI appears when the cable's
+bandwidth is too low for the bit rate.
+
+**How the equalizer helps.** Boosting the high frequencies is the frequency-domain view; in time it means the
+edges get sharp again and each tail dies out before the next sample. Press **Add the equalizer** below: the
+same bits, and the gold tails almost vanish.
+
+<figure>
+<svg id="isi-anim" style="width:100%;max-width:640px" role="img" aria-label="Animated: each bit's pulse and tail through the cable add up; samples at the end of each bit are compared with a threshold"></svg>
+<figcaption>
+<button id="isi-play" type="button" class="btn btn-outline">Pause</button>
+<button id="isi-mode" type="button" class="btn btn-outline">Add the equalizer</button>
+<button id="isi-rand" type="button" class="btn btn-outline">Random bits</button>
+<div id="isi-info" style="margin-top:6px;font-size:0.9em">&nbsp;</div>
+<small>Thin colored lines: each 1-bit on its own during its own time; dashed gold: its tail; thick line:
+their sum, which is what the receiver actually gets. Dots: the sample at the end of each bit (green = read
+correctly, red = misread); the bar at the latest sample splits it into tails of earlier bits (gold) and the
+bit's own part. Click any bit in the top row to flip it. Model: the cable is a first-order RC low-pass with
+τ = 1.6 T<sub>b</sub>; the equalizer cancels that slow pole and leaves one 4× faster (a capped boost, as in
+the plot above). Claude-generated animation with illustrative values.</small>
+</figcaption>
+</figure>
+<script src="{{ '/assets/js/isi.js' | relative_url }}"></script>
+
+[↑ Back to the USB animation](#eq-anim)
 
 ## Analog design challenges (§1.1.4)
 
