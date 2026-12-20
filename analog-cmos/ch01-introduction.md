@@ -207,7 +207,8 @@ interfering with the **other** bits around it.
 **One bit alone.** Send a single 1 (a short pulse) through the cable. Because the cable has lost the high
 frequencies (see the [bandwidth note](#bandwidth)), the output can't jump. It rises slowly during the bit's
 own time, and when the bit ends it doesn't drop back to 0 at once: it decays slowly. That slow decay is the
-bit's **tail**, and it lasts into the time slots of the next bits.
+bit's **tail**, and it lasts into the time slots of the next bits. (If you wonder how one wire can carry 1010… at all,
+see the [one-wire note](#one-wire).)
 
 **How the receiver reads bits.** Once per bit, at the end of the bit, it samples the voltage and compares it
 with a **threshold** halfway between 0 and 1: above means 1, below means 0. The voltage at that moment is
@@ -250,6 +251,61 @@ the plot above). Claude-generated animation with illustrative values.</small>
 <script src="{{ '/assets/js/isi.js' | relative_url }}"></script>
 
 [↑ Back to the USB animation](#eq-anim)
+
+### Side note: how can one wire carry 1010… at all?
+{: #one-wire }
+
+A cable is basically a signal wire plus a ground wire (USB 2.0 uses a pair of signal wires, but the idea is
+the same). So how can it carry Vdd, GND, Vdd, GND, … "at the same time"? Two things make it work.
+
+**1. The bits are sent one after another in time.** The sender (a driver circuit at Laptop 1) holds the wire
+at Vdd for one bit time T<sub>b</sub>, then switches it to GND for the next T<sub>b</sub>, then back to Vdd,
+and so on. At any one moment the sender drives **one** value. "1010" is a voltage that changes **over time**
+at the input of the wire.
+
+**2. A change takes time to travel, so a long, fast wire holds several bits along its length.** When the
+sender switches, the new voltage does not appear at the far end instantly. It travels down the cable at about
+two-thirds the speed of light, roughly 20 cm per nanosecond. With USB 2.0's numbers:
+
+| Quantity | Value |
+|---|---|
+| Data rate | 480 Mb/s |
+| Bit time T<sub>b</sub> | 1/480 MHz ≈ 2.1 ns |
+| Length of cable one bit takes up | 20 cm/ns × 2.1 ns ≈ 42 cm |
+| Bits on a 2 m cable at one instant | 2 m / 0.42 m ≈ 5 |
+
+So at a single instant the first ~42 cm of the cable can be at GND, the next ~42 cm at Vdd, and so on: each bit
+is a stretch of voltage moving toward Laptop 2. Different **places** on the same wire are at different
+voltages at the same time. For a short wire on a slow signal (a few cm, a few MHz), the whole wire is at one
+voltage almost all the time, which is why this never shows up in everyday circuits.
+
+**Why the edges get rounder on the way (the start of ISI).** A real wire is not a perfect conductor. Every
+piece of it has a little **resistance** along its length and a little **capacitance** to the ground wire next
+to it, so electrically it looks like a long chain of R's and C's. To raise a piece of wire from GND to Vdd,
+charge has to flow into its capacitance through the resistance in front of it, and that takes time
+(τ ≈ RC). The farther the signal travels, the more R's and C's it has passed through, so the edges get slower
+and slower. If, at the far end, τ is comparable to T<sub>b</sub>, a 1 doesn't fully reach Vdd before the next
+bit arrives, and the charge left over from earlier 1s doesn't fully drain during a 0. That leftover is the
+**tail** in the [ISI note](#isi).
+
+(Real USB also doesn't swing a full Vdd to GND: high-speed USB 2.0 sends about 400 mV, as opposite swings on
+its two signal wires, and the receiver looks at their difference. The picture above still holds.)
+
+<figure>
+<svg id="wire-anim" style="width:100%;max-width:640px" role="img" aria-label="Animated: voltage along a 2 m cable at one instant, about five bits travelling from sender to receiver"></svg>
+<figcaption>
+<button id="wire-play" type="button" class="btn btn-outline">Pause</button>
+<button id="wire-mode" type="button" class="btn btn-outline">Show real wire (R and C)</button>
+<button id="wire-pat" type="button" class="btn btn-outline">Send random bits</button>
+<small><br>The curve is the voltage <b>along</b> the cable (horizontal axis = position, not time) at one instant,
+moving in slow motion; the digits above it are the bits that were sent. "Real wire" models the cable as a chain
+of R and C, simplified so that each point sees a first-order low-pass whose time constant grows with distance
+(0.8 T<sub>b</sub> at the far end). Claude-generated animation with illustrative values.</small>
+</figcaption>
+</figure>
+<script src="{{ '/assets/js/one-wire.js' | relative_url }}"></script>
+
+[↑ Back to the ISI note](#isi)
 
 ## Analog design challenges (§1.1.4)
 
