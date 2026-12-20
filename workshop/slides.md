@@ -1,6 +1,7 @@
 ---
 title: "1. Slides: the open-source chip world"
 parent: One-hour workshop
+grand_parent: Open Source Chip Design flow
 nav_order: 1
 ---
 

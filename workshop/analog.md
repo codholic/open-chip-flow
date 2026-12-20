@@ -1,6 +1,7 @@
 ---
 title: "5. Dig deeper: analog inverter"
 parent: One-hour workshop
+grand_parent: Open Source Chip Design flow
 nav_order: 5
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Mac
-parent: 0. Setup
+parent: Tool setup
+grand_parent: Open Source Chip Design flow
 nav_order: 1
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: "4. Dig deeper: counter with LibreLane on your laptop"
 parent: One-hour workshop
+grand_parent: Open Source Chip Design flow
 nav_order: 4
 ---
 

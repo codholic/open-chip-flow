@@ -1,5 +1,6 @@
 ---
 title: Inverter flow
+parent: Open Source Chip Design flow
 nav_order: 3
 has_children: true
 ---

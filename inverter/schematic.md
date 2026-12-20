@@ -1,6 +1,7 @@
 ---
 title: 1. Schematic
 parent: Inverter flow
+grand_parent: Open Source Chip Design flow
 nav_order: 1
 ---
 

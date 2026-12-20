@@ -1,6 +1,7 @@
 ---
 title: Problems & fixes
-nav_order: 10
+parent: Open Source Chip Design flow
+nav_order: 4
 ---
 
 # Problems & fixes

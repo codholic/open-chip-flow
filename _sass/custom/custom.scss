@@ -1,0 +1,29 @@
+// Notre Dame look: navy text and links, gold accents.
+$nd-navy: #0c2340;
+$nd-gold: #ae9142;
+
+// Site title in the sidebar: long title wrapped and got cut off at the top.
+.site-header { height: auto; min-height: $header-height; }
+.site-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem !important;
+  line-height: 1.3;
+  color: $nd-navy;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  white-space: normal;
+}
+.site-title:hover { color: $nd-gold; background-image: none; }
+
+// Gold accents
+.site-nav { border-top: 3px solid $nd-gold; }
+.nav-list .nav-list-item .nav-list-link.active { color: $nd-navy; font-weight: 600; box-shadow: inset 3px 0 0 $nd-gold; }
+.nav-list .nav-list-item .nav-list-link:hover { color: $nd-gold; }
+a:not([class]):hover { color: $nd-gold; }
+.main-content a:not(.btn) { text-decoration-color: rgba($nd-gold, 0.6); }
+.aux-nav .aux-nav-list-link { color: $nd-navy; }
+.aux-nav .aux-nav-list-link:hover { color: $nd-gold; }
+.main-content h1, .main-content h2 { font-family: Georgia, "Times New Roman", serif; color: $nd-navy; }
+.main-content h2 { border-bottom: 2px solid $nd-gold; padding-bottom: 0.2rem; }
+.main-content th { background-color: $nd-navy; color: #fff; }
+.main-content table { border-top: 2px solid $nd-gold; }

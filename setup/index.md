@@ -1,10 +1,11 @@
 ---
-title: 0. Setup
+title: Tool setup
+parent: Open Source Chip Design flow
 nav_order: 2
 has_children: true
 ---
 
-# 0. Set up the tools
+# Tool setup
 
 All the tools (Xschem, ngspice, Magic, netgen, KLayout) and the sky130 PDK come in **one Docker container** called IIC-OSIC-TOOLS.
 Docker runs a small Linux computer inside your computer. You open its desktop in your web browser.

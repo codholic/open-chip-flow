@@ -1,6 +1,7 @@
 ---
 title: 6. Post-layout simulation
 parent: Inverter flow
+grand_parent: Open Source Chip Design flow
 nav_order: 6
 ---
 

@@ -8,6 +8,7 @@ remote_theme: just-the-docs/just-the-docs@v0.12.0   # same theme as SkillSurf
 plugins:
   - jekyll-remote-theme
 
+color_scheme: nd
 search_enabled: true
 heading_anchors: true
 aux_links:

@@ -1,6 +1,7 @@
 ---
 title: "2. Hands-on: your chip in the browser"
 parent: One-hour workshop
+grand_parent: Open Source Chip Design flow
 nav_order: 2
 ---
 

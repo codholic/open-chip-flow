@@ -1,6 +1,7 @@
 ---
 title: 2. Simulation
 parent: Inverter flow
+grand_parent: Open Source Chip Design flow
 nav_order: 2
 ---
 

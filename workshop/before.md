@@ -1,6 +1,7 @@
 ---
 title: "3. Dig deeper: tools on your laptop"
 parent: One-hour workshop
+grand_parent: Open Source Chip Design flow
 nav_order: 3
 ---
 

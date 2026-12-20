@@ -1,6 +1,7 @@
 ---
 title: One-hour workshop
-nav_order: 1.5
+parent: Open Source Chip Design flow
+nav_order: 1
 has_children: true
 ---
 
