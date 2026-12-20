@@ -6,7 +6,6 @@ nav_order: 1
 # Chip Design with Open Source Resources
 
 My notes for designing a chip with **free, open-source tools**, written step by step as I do it.
-No Claude, no ChatGPT needed to follow along: just copy each command.
 
 {: .why }
 **Here for the workshop?** Start at [One-hour workshop](workshop/): the [slides](workshop/slides.html) and the
