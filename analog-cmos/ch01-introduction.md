@@ -355,22 +355,54 @@ the edges are sharp again. Only **after** that does a comparator look at the vol
    and previous samples (a *FIR filter*). The weights are chosen to subtract the tails of earlier bits.
 3. **Decide.** Compare the corrected number with 0.5: 1 or 0.
 
-**A worked example, with the numbers from the [ISI animation](#isi).** For that cable, at each sample about
-**0.535** of the previous sample's value is still there as a tail, and a bit's own part reaches only
-1 − 0.535 = 0.465. So the digital equalizer can compute
+**A worked example, with the numbers from the [ISI animation](#isi).**
 
-$$\text{corrected}[n] = \frac{\text{sample}[n] - 0.535 \times \text{sample}[n-1]}{0.465}$$
+*Step 1: the cable's rule.* The receiver looks at the voltage once, at the end of each bit. In one bit time
+the cable voltage can only move **46.5 %** of the way to the new bit's value (the slow RC charging), so
+**53.5 %** of the old voltage is still there: that leftover is the tail. As a rule:
 
-| Case (from the animation) | Previous sample | This sample | Read directly (> 0.5?) | Corrected | Read after digital EQ |
-|---|---|---|---|---|---|
-| Lone 1 after 0s (bit 2) | 0.00 | 0.46 | 0 ✗ | (0.46 − 0)/0.465 ≈ **0.99** | 1 ✓ |
-| 0 after five 1s (bit 10) | 0.96 | 0.51 | 1 ✗ | (0.51 − 0.51)/0.465 ≈ **0.0** | 0 ✓ |
+$$\text{new sample} = 0.535 \times \text{previous sample} + 0.465 \times \text{bit sent (1 or 0)}$$
 
-Both errors disappear, just by arithmetic on the numbers.
+(The numbers come from the cable's time constant: e<sup>−T<sub>b</sub>/τ</sup> = e<sup>−1/1.6</sup> = 0.535, and
+1 − 0.535 = 0.465.) Applied to the animation's default bits:
 
-**Why not just use a comparator and skip the ADC?** A comparator **is** a 1-bit ADC: it throws away everything
-except "above or below 0.5". Once 0.46 has become "0", there is nothing left to correct. The digital equalizer
-needs the **actual values** (0.46, 0.96, …), which is why it needs a multi-bit ADC.
+| Bit # | Sent | Calculation | Sample | Read (> 0.5?) |
+|---|---|---|---|---|
+| 1 | 0 | 0.535 × 0 + 0.465 × 0 | 0.00 | 0 ✓ |
+| **2** | **1** | 0.535 × 0.00 + 0.465 × 1 | **0.46** | **0 ✗** |
+| 3 | 0 | 0.535 × 0.46 + 0.465 × 0 | 0.25 | 0 ✓ |
+| 4 | 0 | 0.535 × 0.25 + 0.465 × 0 | 0.13 | 0 ✓ |
+| 5 | 1 | 0.535 × 0.13 + 0.465 × 1 | 0.54 | 1 ✓ |
+| 6 | 1 | 0.535 × 0.54 + 0.465 × 1 | 0.75 | 1 ✓ |
+| 7 | 1 | 0.535 × 0.75 + 0.465 × 1 | 0.87 | 1 ✓ |
+| 8 | 1 | 0.535 × 0.87 + 0.465 × 1 | 0.93 | 1 ✓ |
+| 9 | 1 | 0.535 × 0.93 + 0.465 × 1 | 0.96 | 1 ✓ |
+| **10** | **0** | 0.535 × 0.96 + 0.465 × 0 | **0.51** | **1 ✗** |
+| 11 | 1 | 0.535 × 0.51 + 0.465 × 1 | 0.74 | 1 ✓ |
+| 12 | 0 | 0.535 × 0.74 + 0.465 × 0 | 0.40 | 0 ✓ |
+
+Bit 2 is a 1 that only got to 0.46. Bit 10 is a 0 that still holds 0.51 of leftover from the 1s before it.
+These are the two red ✗ in the animation.
+
+*Step 2: digital equalization = running the rule backwards.* The ADC gives the receiver the actual numbers
+(this sample and the previous one), and the cable's 0.535 and 0.465 are known (a real receiver learns them, e.g.
+from a known training pattern). So the receiver can solve the rule for the bit that was sent:
+
+$$\text{bit} = \frac{\text{sample} - 0.535 \times \text{previous sample}}{0.465}$$
+
+In words: **subtract the leftover from earlier bits, then scale up.**
+
+| Bit # | Calculation | Corrected | Read |
+|---|---|---|---|
+| 2 | (0.46 − 0.535 × 0.00) / 0.465 = 0.46 / 0.465 | ≈ **0.99** | 1 ✓ |
+| 10 | (0.51 − 0.535 × 0.96) / 0.465 = (0.51 − 0.51) / 0.465 | ≈ **0.0** | 0 ✓ |
+
+That arithmetic is all the "digital equalizer" does (a 2-tap *FIR filter*: a weighted sum of the current and
+previous samples).
+
+*Step 3: why a plain comparator can't do this.* A comparator outputs only 1 or 0; it **is** a 1-bit ADC. For
+bit 2 it gives "0", and the 0.46 is gone: you can't subtract a leftover from "0" and get back 0.99. The fix
+needs the **actual value** (0.46), which is why digital equalization needs a multi-bit ADC.
 
 **So which is better? It's a cost question.**
 
