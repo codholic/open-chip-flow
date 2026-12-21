@@ -24,7 +24,7 @@ That saves 5 minutes in the workshop, and GitHub only runs the build for account
 |---|---|---|
 | 0:00 – 0:20 | **The open-source chip world:** how a chip is made, open PDKs and tools, the community worldwide and in Bangladesh, competitions, how to get your own chip made | [1. Slides](slides.html) |
 | 0:20 – 0:50 | **Hands-on:** write an 8-bit counter in Verilog; GitHub runs the open-source tools on SKY130; you open your chip layout in 2D and 3D | [2. Hands-on](hands-on.html) |
-| 0:50 – 1:00 | Questions, and what to do next | [Next steps](hands-on.html#next-steps) |
+| 0:50 – 1:00 | Questions, and what to do next | [Next steps](hands-on.html#next-steps), [6. Competitions](competitions.html) |
 
 ## Dig deeper (after the workshop)
 
@@ -35,6 +35,11 @@ For anyone who wants more. These run the tools **on your own laptop** (in Docker
 | 3 | [Tools on your laptop](before.html) | install all the chip tools and the SKY130 PDK (Windows, macOS, Linux) | 1–2 hours, mostly download |
 | 4 | [Counter with LibreLane](digital.html) | the same counter: simulate it, run the full layout flow yourself, open it in KLayout | about 1 hour |
 | 5 | [Analog inverter](analog.html) | draw a circuit transistor by transistor: schematic, simulation, layout, checks | a few hours |
+
+## Competitions you can join
+
+**26 chip design competitions**, most free and online, several make your chip for real:
+[6. Competitions](competitions.html) (list by Fazlay Elahi, AUST).
 
 ## How long does it take to design a chip?
 
