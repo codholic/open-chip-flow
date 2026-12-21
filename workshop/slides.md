@@ -10,10 +10,10 @@ nav_order: 1
 The talk part of the workshop (about 20 minutes): how a chip is made, what open PDKs and open tools are, the
 community around the world and in Bangladesh, competitions, and how to get your own chip made.
 
-[Download the slides (PDF)]({{ '/assets/files/workshop/workshop-slides.pdf' | relative_url }}){: .btn .btn-primary }
+[Download the slides (PDF)]({{ '/assets/files/workshop/workshop-slides.pdf' | relative_url }}?v={{ site.time | date: '%s' }}){: .btn .btn-primary }
 [Go to the hands-on](hands-on.html){: .btn }
 
-<iframe src="{{ '/assets/files/workshop/workshop-slides.pdf' | relative_url }}" width="100%" height="560" style="border:1px solid #ddd;" title="Workshop slides"></iframe>
+<iframe src="{{ '/assets/files/workshop/workshop-slides.pdf' | relative_url }}?v={{ site.time | date: '%s' }}" width="100%" height="560" style="border:1px solid #ddd;" title="Workshop slides"></iframe>
 
 {: .why }
 Slides don't show here on a phone? Use the **Download** button.
