@@ -87,7 +87,9 @@ edges are sharp again.
 **Could we equalize digitally instead?** That is, could we digitize the distorted signal, correct the
 cable's bandwidth limit in the digital domain, and then do the usual digital processing? Yes, by using an
 ADC. That only pays off if the ADC costs less power and complexity than the analog equalizer. At very high
-data rates (tens of Gb/s) it doesn't: the analog equalizer is more efficient.
+data rates (tens of Gb/s) it doesn't: the analog equalizer is more efficient. (What digital equalization means and what the ADC does: see the
+[side note](#digital-eq).)
+{: #digitize-q }
 
 **General rule.** At lower speeds it is more efficient to digitize the signal and do the work in the digital
 domain. At higher speeds it is more efficient to do the work in the analog domain. Where the boundary sits
@@ -306,6 +308,83 @@ of R and C, simplified so that each point sees a first-order low-pass whose time
 <script src="{{ '/assets/js/one-wire.js' | relative_url }}"></script>
 
 [↑ Back to the ISI note](#isi)
+
+### Side note: analog vs. digital equalization, and what the ADC does
+{: #digital-eq }
+
+**First, the signal in the cable is not "digital".** The bits were sent as voltages, and what comes out of the
+cable is just a **continuous, smeared analog voltage** (the middle row of the USB animation). Calling it a
+"distorted digital signal" means: an analog waveform that was **meant** to carry 1s and 0s, but no longer looks
+like clean 1s and 0s. Somewhere, the receiver must **undo the smearing** and then **decide** 1 or 0 for each bit.
+The only question is whether the undoing happens **before** or **after** the signal is turned into numbers.
+
+<figure>
+<svg viewBox="0 0 640 200" style="width:100%;max-width:640px" role="img" aria-label="Two receivers: analog equalizer then comparator, or ADC then digital equalizer then decision">
+<defs><marker id="deq-ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<g font-family="Arial, sans-serif" font-size="12" text-anchor="middle">
+<text x="8" y="22" text-anchor="start" font-weight="bold" fill="#0c2340">Analog equalization</text>
+<rect x="8" y="34" width="92" height="40" rx="6" fill="#f4f4f4" stroke="#c0392b"/><text x="54" y="51" fill="#c0392b">smeared</text><text x="54" y="66" fill="#c0392b">voltage</text>
+<rect x="140" y="34" width="150" height="40" rx="6" fill="#eaf5ee" stroke="#1e8449"/><text x="215" y="51">analog equalizer</text><text x="215" y="66" font-size="11">(boosts high f)</text>
+<rect x="330" y="34" width="150" height="40" rx="6" fill="#e8eef7" stroke="#0c2340"/><text x="405" y="51">comparator</text><text x="405" y="66" font-size="11">above / below 0.5?</text>
+<text x="560" y="58" font-weight="bold" fill="#0c2340">1 0 1 1 0 …</text>
+<line x1="100" y1="54" x2="138" y2="54" stroke="#555" marker-end="url(#deq-ar)"/><line x1="290" y1="54" x2="328" y2="54" stroke="#555" marker-end="url(#deq-ar)"/><line x1="480" y1="54" x2="515" y2="54" stroke="#555" marker-end="url(#deq-ar)"/>
+<text x="8" y="118" text-anchor="start" font-weight="bold" fill="#0c2340">Digital equalization</text>
+<rect x="8" y="130" width="92" height="40" rx="6" fill="#f4f4f4" stroke="#c0392b"/><text x="54" y="147" fill="#c0392b">smeared</text><text x="54" y="162" fill="#c0392b">voltage</text>
+<rect x="130" y="130" width="120" height="40" rx="6" fill="#fbf6e9" stroke="#ae9142"/><text x="190" y="147">ADC</text><text x="190" y="162" font-size="11">voltage → number</text>
+<rect x="280" y="130" width="130" height="40" rx="6" fill="#eaf5ee" stroke="#1e8449"/><text x="345" y="147">digital equalizer</text><text x="345" y="162" font-size="11">math on numbers</text>
+<rect x="440" y="130" width="80" height="40" rx="6" fill="#e8eef7" stroke="#0c2340"/><text x="480" y="147">decide</text><text x="480" y="162" font-size="11">&gt; 0.5?</text>
+<text x="590" y="154" font-weight="bold" fill="#0c2340">1 0 1 …</text>
+<line x1="100" y1="150" x2="128" y2="150" stroke="#555" marker-end="url(#deq-ar)"/><line x1="250" y1="150" x2="278" y2="150" stroke="#555" marker-end="url(#deq-ar)"/><line x1="410" y1="150" x2="438" y2="150" stroke="#555" marker-end="url(#deq-ar)"/><line x1="520" y1="150" x2="552" y2="150" stroke="#555" marker-end="url(#deq-ar)"/>
+<text x="265" y="190" font-size="11" fill="#7a5c00">e.g. 0.46, 0.25, 0.54, … (several bits each)</text>
+</g>
+</svg>
+<figcaption><small>Two ways to build the receiver. Claude-generated figure.</small></figcaption>
+</figure>
+
+**Analog equalization (what the USB example does).** The equalizer is an analog circuit (amplifiers, resistors,
+capacitors) that works directly on the continuous voltage: it boosts the high frequencies the cable lost, so
+the edges are sharp again. Only **after** that does a comparator look at the voltage and decide 1 or 0.
+
+**Digital equalization.** Turn the smeared voltage into **numbers** first, then fix it with arithmetic:
+
+1. **ADC (analog-to-digital converter).** Once per bit (or more often), it **samples** the voltage and
+   **measures** it, writing it as a binary number with several bits of resolution, e.g. 6 bits = 64 levels.
+   So the ADC outputs **0.46, 0.25, 0.13, 0.54, …**, not 1s and 0s. The ADC itself does **not** equalize
+   anything; it only turns the voltage into numbers so that digital logic can work on it.
+2. **Digital equalizer.** A digital circuit (DSP) computes, for every sample, a weighted sum of the current
+   and previous samples (a *FIR filter*). The weights are chosen to subtract the tails of earlier bits.
+3. **Decide.** Compare the corrected number with 0.5: 1 or 0.
+
+**A worked example, with the numbers from the [ISI animation](#isi).** For that cable, at each sample about
+**0.535** of the previous sample's value is still there as a tail, and a bit's own part reaches only
+1 − 0.535 = 0.465. So the digital equalizer can compute
+
+$$\text{corrected}[n] = \frac{\text{sample}[n] - 0.535 \times \text{sample}[n-1]}{0.465}$$
+
+| Case (from the animation) | Previous sample | This sample | Read directly (> 0.5?) | Corrected | Read after digital EQ |
+|---|---|---|---|---|---|
+| Lone 1 after 0s (bit 2) | 0.00 | 0.46 | 0 ✗ | (0.46 − 0)/0.465 ≈ **0.99** | 1 ✓ |
+| 0 after five 1s (bit 10) | 0.96 | 0.51 | 1 ✗ | (0.51 − 0.51)/0.465 ≈ **0.0** | 0 ✓ |
+
+Both errors disappear, just by arithmetic on the numbers.
+
+**Why not just use a comparator and skip the ADC?** A comparator **is** a 1-bit ADC: it throws away everything
+except "above or below 0.5". Once 0.46 has become "0", there is nothing left to correct. The digital equalizer
+needs the **actual values** (0.46, 0.96, …), which is why it needs a multi-bit ADC.
+
+**So which is better? It's a cost question.**
+
+| | Analog equalizer | ADC + digital equalizer |
+|---|---|---|
+| Hardware | A few transistors, R's and C's | A multi-bit ADC running at the bit rate, plus multiply-and-add logic at that rate |
+| At a few hundred Mb/s | Works | Also affordable; very flexible (weights can adapt to each cable) |
+| At tens of Gb/s | Still cheap in power | ADC must take tens of billions of multi-bit samples per second: costs a lot of power and area |
+
+That is exactly the "general rule" above: digitize early when the speed is low enough that the ADC is cheap,
+stay analog when it isn't. As ADCs improve, that boundary moves up; many of today's fastest wireline receivers
+do use an ADC plus a digital equalizer.
+
+[↑ Back to "Could we equalize digitally instead?"](#digitize-q)
 
 ## Analog design challenges (§1.1.4)
 
