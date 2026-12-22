@@ -17,7 +17,7 @@ These are my notes, not a copy of the book: get the book to follow along.
 | Ch. | Topic | Notes | Built in sky130 |
 |---|---|---|---|
 | 1 | Introduction to Analog Design | [done](ch01-introduction.html) | no circuits |
-| 2 | Basic MOS Device Physics | not started | |
+| 2 | Basic MOS Device Physics | [in progress (§2.1)](ch02-mos-device-physics.html) | |
 | 3 | Single-Stage Amplifiers | not started | |
 | 4 | Differential Amplifiers | not started | |
 | 5 | Current Mirrors and Biasing Techniques | not started | |
