@@ -103,8 +103,7 @@ pp. 8–9].</small>
 - **W** = width, perpendicular to L.
 - **t<sub>ox</sub>** = gate oxide thickness.
 - L<sub>eff</sub> and t<sub>ox</sub> strongly set the circuit performance, so each technology generation tries to
-  shrink both without degrading other parameters. Typical values at the time of writing: L<sub>eff</sub> ≈ 10 nm,
-  t<sub>ox</sub> ≈ 15 Å (1.5 nm).
+  shrink both without degrading other parameters.
 - From here on, **L means L<sub>eff</sub>** unless stated otherwise.
 
 **Source vs. drain** [1, p. 9]:
