@@ -197,12 +197,6 @@ pp. 8–9].</small>
 <figcaption><small>Claude-generated figure; concept after [1, Fig. 2.5, p. 10].</small></figcaption>
 </figure>
 
-## Key equations
-
-| Equation | Symbols |
-|---|---|
-| L<sub>eff</sub> = L<sub>drawn</sub> − 2L<sub>D</sub> | L<sub>drawn</sub>: layout gate length; L<sub>D</sub>: side diffusion; L<sub>eff</sub>: actual S–D distance (written L from now on) |
-
 ## Build it
 
 Not yet: §2.2 (I/V characteristics) is where sky130 I–V sweeps in ngspice come in.
